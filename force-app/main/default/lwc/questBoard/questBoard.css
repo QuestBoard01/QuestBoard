@@ -1,0 +1,41 @@
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+.jogo{
+    font-size: 50px;
+}
+
+.pokemon{
+    font-size: 25px;
+}
+
+.inicio{
+    color: white;
+    font-size: 25px;
+    list-style: none;
+    flex-direction: column;
+    text-align: center;
+}
+
+.primeiro{
+    color: white;
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.segundo{
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+}
+
+.imagem{
+    min-height: 100vh;
+    background-color: rgb(36, 15, 104);
+}
