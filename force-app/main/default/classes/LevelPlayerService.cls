@@ -1,5 +1,9 @@
-public with sharing class LevelPlayerService { 
-    public static void playerReward(List<Player__c> players, Map<Id, Player__c> oldPlayerMap){
+public with sharing class LevelPlayerService extends C3C_TriggerService { //* dar uma recomepensa para cada level upado pelo player
+    public override void afterUpdate(C3C_TriggerParams triggerParams) {
+        this.playerReward(triggerParams.newRecords, (Map<Id, Player__c>) triggerParams.oldRecordsMap);
+    }
+    
+    public void playerReward(List<Player__c> players, Map<Id, Player__c> oldPlayerMap){
         List<Player__c> playersUppingLevel = new List<Player__c>();
         
         for(Player__c player : players){

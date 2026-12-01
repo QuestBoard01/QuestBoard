@@ -1,5 +1,11 @@
-public with sharing class MissionStatusService { 
-    public static void earnXP(List<MissionPlayer__c> missionPlayer, Map<Id, MissionPlayer__c> oldMission) {
+public with sharing class MissionStatusService extends C3C_TriggerService { //* Dar xp ao player apos realizar uma missao
+    private IPlayerSelector playerSelector = (IPlayerSelector) di_Injector.Org.getInstance('PlayerSelector');
+    
+    public override void afterUpdate (C3C_TriggerParams triggerParams){
+        this.earnXP(triggerParams.newRecords, (Map<Id, MissionPlayer__c>)triggerParams.oldRecordsMap);
+    }
+
+    public void earnXP(List<MissionPlayer__c> missionPlayer, Map<Id, MissionPlayer__c> oldMission) {
                         
         Map<Id, Decimal> playersIds = new Map<Id, Decimal>();
 
@@ -15,7 +21,7 @@ public with sharing class MissionStatusService {
             }
         }
 
-        List<Player__c> players = [SELECT Id, XP__c FROM Player__c WHERE Id IN : playersIds.keySet()];  
+        List<Player__c> players = this.playerSelector.getPlayersByIds(playersIds.keySet());  
         
         for(Player__c player : players) {
             Decimal misXP = playersIds.get(player.Id);
