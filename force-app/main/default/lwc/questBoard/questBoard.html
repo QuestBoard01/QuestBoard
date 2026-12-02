@@ -1,18 +1,53 @@
 <template>
-    <section class="imagem">
-    <div class="primeiro">
-        <h1 class="jogo">Quest Board</h1>
-        <h2 class="pokemon">Jogo de pokemons</h2>
-    </div>
-    
-    <div class="segundo">
-        <li class="inicio">
-       <ul><a href="">Novo jogo</a></ul>
-       <ul><a href="">Carregar</a></ul>
-        <ul><a href="">Opções</a></ul> 
-        <ul><a href="">Sair</a></ul> 
-        </li> 
-    </div>
-</section>
+
+    <!-- ========== TELA INICIAL (menu e mensagens) ========== -->
+    <template if:false={mostrarJogo}>
+        <section class="fundo" style={estiloFundo}>
+
+            <div class="titulo">
+                <h1 class="logo">Quest Board</h1>
+                <h2 class="subtitulo">Jogo de Pokémon</h2>
+            </div>
+
+            <!-- Menu -->
+            <template if:true={mostrarMenu}>
+                <div class="caixa">
+                    <button class="botao" onclick={clicarNovoJogo}>Novo jogo</button>
+                    <button class="botao" onclick={clicarCarregar}>Carregar</button>
+                    <button class="botao" onclick={clicarOpcoes}>Opções</button>
+                    <button class="botao" onclick={clicarSair}>Sair</button>
+                </div>
+            </template>
+
+            <!-- Mensagem (Carregar, Opções, Sair...) -->
+            <template if:true={mostrarMensagem}>
+                <div class="caixa">
+                    <p class="mensagem">{mensagem}</p>
+                    <button class="botao" onclick={voltar}>Voltar</button>
+                </div>
+            </template>
+
+        </section>
+    </template>
+
+    <!-- ========== TELA DO JOGO (Novo jogo) ========== -->
+    <template if:true={mostrarJogo}>
+        <section class="jogo">
+
+            <!-- Parte de cima: o cenário (quarto) com a Mãe -->
+            <div class="cenario" style={estiloQuarto}>
+                <button class="botao-voltar" onclick={voltar}>Voltar</button>
+                <img class="personagem" src={imagemMae} alt="Mãe" />
+            </div>
+
+            <!-- Parte de baixo: caixa de diálogo -->
+            <div class="dialogo">
+                <div class="nome">{personagemAtual}</div>
+                <p class="fala">{textoMostrado}</p>
+                <button class="botao-proxima" onclick={proxima}>{textoBotaoProxima}</button>
+            </div>
+
+        </section>
+    </template>
 
 </template>
