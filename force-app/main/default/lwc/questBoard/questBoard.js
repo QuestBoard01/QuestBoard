@@ -2,10 +2,11 @@ import { LightningElement } from 'lwc';
 import FUNDO from '@salesforce/resourceUrl/fundoPokemon';
 import QUARTO from '@salesforce/resourceUrl/stageBedroom';
 import MAE from '@salesforce/resourceUrl/maeSkin';
+import PAI from '@salesforce/resourceUrl/paiSkin';
 
 export default class QuestBoard extends LightningElement {
-
     // Qual tela está aparecendo: 'menu', 'mensagem' ou 'jogo'
+    sprite;
     tela = 'menu';
 
     // Texto da tela de mensagem (Carregar, Opções, Sair...)
@@ -13,7 +14,8 @@ export default class QuestBoard extends LightningElement {
 
     // Imagem da Mãe (static resource maeSkin)
     imagemMae = MAE;
-
+    imagemPai = PAI;
+    
     // Número da fala que está aparecendo (0 = a primeira)
     falaAtual = 0;
 
@@ -26,12 +28,17 @@ export default class QuestBoard extends LightningElement {
     // guarda o relógio da animação, para poder parar
     relogio;
 
+    
     // Todas as falas da cena. Troque os textos do jeito que quiser!
     falas = [
-        { personagem: 'Mãe', texto: 'Oi, tudo bem?' },
-        { personagem: 'Mãe', texto: 'Hoje é um grande dia para você!' },
-        { personagem: 'Mãe', texto: 'Vamos começar a sua jornada?' }
+        { personagem: 'Pai', texto: 'Bom Dia, Filho!' },
+        { personagem: 'Pai', texto: 'Se prepare para seu primeiro dia de aula' },
+        { personagem: 'Pai', texto: 'Sua mãe tem uma surpresa para você na cozinha!' },
+        { personagem: 'Mâe', texto: 'Ola Filho!'},
+        { personagem: 'Mãe', texto: 'Escolha um pokemon para seu primeiro dia de aula.'}
     ];
+    
+    
 
     // ---------- Quais telas mostrar ----------
     get mostrarMenu() {
@@ -54,8 +61,17 @@ export default class QuestBoard extends LightningElement {
     get estiloQuarto() {
         return `background-image: url(${QUARTO});`;
     }
+    //  ---------- Alterar o personagem de acordo com a fala ----------
+
+    get personagemFala(){
+        if (this.falas.personagem == 'Pai'){
+            sprite = `background-image: url(${PAI});`;
+            return`background-image: url(${PAI});`;
+        }    
+    } 
 
     // ---------- Dados da fala que está aparecendo ----------
+
     get personagemAtual() {
         return this.falas[this.falaAtual].personagem;
     }

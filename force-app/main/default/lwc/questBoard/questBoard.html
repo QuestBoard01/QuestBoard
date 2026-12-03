@@ -25,7 +25,9 @@
                     <p class="mensagem">{mensagem}</p>
                     <button class="botao" onclick={voltar}>Voltar</button>
                 </div>
-            </template>
+            </templa
+            
+            e>
 
         </section>
     </template>
@@ -34,11 +36,14 @@
     <template if:true={mostrarJogo}>
         <section class="jogo">
 
-            <!-- Parte de cima: o cenário (quarto) com a Mãe -->
+            <!-- Parte de cima: o cenário (quarto) com o Pai -->
             <div class="cenario" style={estiloQuarto}>
                 <button class="botao-voltar" onclick={voltar}>Voltar</button>
-                <img class="personagem" src={imagemMae} alt="Mãe" />
+                <img class="personagem" src={Sprite} alt="Pai" />
             </div>
+
+            
+            
 
             <!-- Parte de baixo: caixa de diálogo -->
             <div class="dialogo">
@@ -49,5 +54,46 @@
 
         </section>
     </template>
+
+    //*sprites
+
+    <template if:true={maeAtiva}>
+        <div class="Sprite" style={estiloCozinha}>
+                <img src={imagemMae} alt="Mae">
+            </div>
+     </template>
+
+     <template if:true={maeAtiva}>
+        <div class="Sprite" style={estiloCozinha}>
+                <img src={imagemProta} alt="Mae">
+            </div>
+     </template>
+
+     <template if:true={maeAtiva}>
+        <div class="Sprite" style={estiloCozinha}>
+                <img src={imagemPai} alt="Mae">
+            </div>
+     </template>
+
+
+     //* cenarios
+     
+     <template if:true={maeAtiva}>
+        <div class="Cenario" style={estiloCozinha}>
+                <img src={imagemPai} alt="Pai">
+            </div>
+     </template>
+
+     <template if:true={maeAtiva}>
+        <div class="Caixa de dialogo" style={estiloCozinha}>
+                <img src={imagemFilho} alt="Pai">
+            </div>
+     </template>
+
+     <template if:true={maeAtiva}>
+        <div class="QuemEstaFalando" style={estiloCozinha}>
+                <img src={imagemMae} alt="Mae">
+            </div>
+     </template>
 
 </template>
