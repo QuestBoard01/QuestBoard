@@ -28,6 +28,14 @@ public with sharing class PokemonRewardBatch implements Database.Batchable<SObje
         this.listPlayers = listaDePlayers;
     }
     
+    @AuraEnabled
+    public static string methodName(){
+        try {
+            
+        } catch (Exception e) {
+            throw new AuraHandledException(e.getMessage());
+        }
+    }
     public void execute(Database.BatchableContext bc, List<SObject> scope) {
         Player__c player = (Player__c) scope[0];
         

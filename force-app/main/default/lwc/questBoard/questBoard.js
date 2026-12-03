@@ -3,19 +3,22 @@ import FUNDO from '@salesforce/resourceUrl/fundoPokemon';
 import QUARTO from '@salesforce/resourceUrl/stageBedroom';
 import MAE from '@salesforce/resourceUrl/maeSkin';
 import PAI from '@salesforce/resourceUrl/paiSkin';
+import PROTAGONISTA from '@salesforce/resourceUrl/protaSkin';
+import COZINHA from '@salesforce/resourceUrl/estiloCozinha';
 
 export default class QuestBoard extends LightningElement {
     // Qual tela está aparecendo: 'menu', 'mensagem' ou 'jogo'
-    sprite;
     tela = 'menu';
 
     // Texto da tela de mensagem (Carregar, Opções, Sair...)
-    mensagem = '';
 
-    // Imagem da Mãe (static resource maeSkin)
+    // Imagens dos personagens (static resources)
     imagemMae = MAE;
     imagemPai = PAI;
-    
+    imagemProta = PROTAGONISTA;
+    estiloBedroom = QUARTO;
+    estiloCozinha = COZINHA;
+
     // Número da fala que está aparecendo (0 = a primeira)
     falaAtual = 0;
 
@@ -28,17 +31,14 @@ export default class QuestBoard extends LightningElement {
     // guarda o relógio da animação, para poder parar
     relogio;
 
-    
     // Todas as falas da cena. Troque os textos do jeito que quiser!
     falas = [
-        { personagem: 'Pai', texto: 'Bom Dia, Filho!' },
-        { personagem: 'Pai', texto: 'Se prepare para seu primeiro dia de aula' },
-        { personagem: 'Pai', texto: 'Sua mãe tem uma surpresa para você na cozinha!' },
-        { personagem: 'Mâe', texto: 'Ola Filho!'},
-        { personagem: 'Mãe', texto: 'Escolha um pokemon para seu primeiro dia de aula.'}
+        { cenarioAtual: 'Quarto', personagem: 'Pai', texto: 'Bom dia, filho!' },
+        { cenarioAtual: 'Quarto', personagem: 'Filho', texto: 'Se prepare para o seu primeiro dia de aula.' },
+        { cenarioAtual: 'Quarto', personagem: 'Pai', texto: 'Sua mãe tem uma surpresa para você na cozinha!' },
+        { cenarioAtual: 'Cozinha', personagem: 'Mãe', texto: 'Olá, filho!' },
+        { cenarioAtual: 'Cozinha', personagem: 'Mãe', texto: 'Escolha um Pokémon para o seu primeiro dia de aula.' }
     ];
-    
-    
 
     // ---------- Quais telas mostrar ----------
     get mostrarMenu() {
@@ -61,20 +61,43 @@ export default class QuestBoard extends LightningElement {
     get estiloQuarto() {
         return `background-image: url(${QUARTO});`;
     }
-    //  ---------- Alterar o personagem de acordo com a fala ----------
 
-    get personagemFala(){
-        if (this.falas.personagem == 'Pai'){
-            sprite = `background-image: url(${PAI});`;
-            return`background-image: url(${PAI});`;
-        }    
-    } 
+     get cenarioAtual(){
+         return this.falas[this.falaAtual].cenarioAtual;
+    }
+
+    get estiloCenario(){
+        if(this.cenarioAtual === 'Fundo'){
+            return this.estiloFundo;  
+        }
+        if(this.cenarioAtual === 'Quarto'){
+            return this.estiloBedroom;
+        }
+        if(this.cenarioAtual === 'Cozinha'){
+            return this.estiloCozinha;
+        }
+    }
+
 
     // ---------- Dados da fala que está aparecendo ----------
-
     get personagemAtual() {
         return this.falas[this.falaAtual].personagem;
     }
+
+    // Troca o sprite de acordo com quem está falando
+    get imagemPersonagem() {
+        if (this.personagemAtual === 'Pai') {
+            return this.imagemPai;
+        }
+        if (this.personagemAtual === 'Mãe') {
+            return this.imagemMae;
+        }
+        if (this.personagemAtual === 'Filho'){
+            return this.imagemProta;
+        }
+        return null;
+    }
+    
 
     // Na última fala o botão muda de "Próxima" para "Fim"
     get textoBotaoProxima() {
