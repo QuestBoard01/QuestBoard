@@ -1,4 +1,4 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, wire} from 'lwc';
 import FUNDO from '@salesforce/resourceUrl/fundoPokemon';
 import QUARTO from '@salesforce/resourceUrl/stageBedroom';
 import MAE from '@salesforce/resourceUrl/maeSkin';
@@ -7,10 +7,13 @@ import PROTAGONISTA from '@salesforce/resourceUrl/protaSkin';
 import COZINHA from '@salesforce/resourceUrl/estiloCozinha';
 
 export default class QuestBoard extends LightningElement {
+    playerName = '';
+    playerId;
     // Qual tela está aparecendo: 'menu', 'mensagem' ou 'jogo'
     tela = 'menu';
 
     // Texto da tela de mensagem (Carregar, Opções, Sair...)
+    mensagem = '';
 
     // Imagens dos personagens (static resources)
     imagemMae = MAE;
@@ -34,7 +37,7 @@ export default class QuestBoard extends LightningElement {
     // Todas as falas da cena. Troque os textos do jeito que quiser!
     falas = [
         { cenarioAtual: 'Quarto', personagem: 'Pai', texto: 'Bom dia, filho!' },
-        { cenarioAtual: 'Quarto', personagem: 'Filho', texto: 'Se prepare para o seu primeiro dia de aula.' },
+        { cenarioAtual: 'Quarto', personagem: 'Pai', texto: 'Se prepare para o seu primeiro dia de aula.' },
         { cenarioAtual: 'Quarto', personagem: 'Pai', texto: 'Sua mãe tem uma surpresa para você na cozinha!' },
         { cenarioAtual: 'Cozinha', personagem: 'Mãe', texto: 'Olá, filho!' },
         { cenarioAtual: 'Cozinha', personagem: 'Mãe', texto: 'Escolha um Pokémon para o seu primeiro dia de aula.' }
@@ -62,20 +65,19 @@ export default class QuestBoard extends LightningElement {
         return `background-image: url(${QUARTO});`;
     }
 
-     get cenarioAtual(){
+    get cenarioAtual(){
          return this.falas[this.falaAtual].cenarioAtual;
     }
 
-    get estiloCenario(){
-        if(this.cenarioAtual === 'Fundo'){
-            return this.estiloFundo;  
+    get estiloCenario() {
+        if (this.cenarioAtual === 'Quarto') {
+            return `background-image: url(${this.estiloBedroom});`;
         }
-        if(this.cenarioAtual === 'Quarto'){
-            return this.estiloBedroom;
+        if (this.cenarioAtual === 'Cozinha') {
+            return `background-image: url(${this.estiloCozinha});`;
         }
-        if(this.cenarioAtual === 'Cozinha'){
-            return this.estiloCozinha;
-        }
+        // qualquer outro cenário usa o fundo padrão
+        return `background-image: url(${FUNDO});`;
     }
 
 
@@ -159,6 +161,11 @@ export default class QuestBoard extends LightningElement {
         this.tela = 'mensagem';
     }
 
+    clicarEscreverNome(){
+        this.tela = 'cadastrarPlayer'
+    }
+    
+
     // ---------- Botões da cena ----------
     proxima() {
         // Se o texto ainda está aparecendo, o clique mostra ele inteiro na hora
@@ -183,3 +190,19 @@ export default class QuestBoard extends LightningElement {
         this.tela = 'menu';
     }
 }
+
+//* EVENTOS
+
+    handleNameChange(event) {
+        this.playerName = event.target.value;
+    }
+
+    async criarNovoPlayer(event){
+        try{
+            this.playerId = await newGame({
+                playerName: this.playerName
+            });
+        } catch(error){
+            console.error('Error ao salvar o player: ', error);
+        }
+    }

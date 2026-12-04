@@ -1,6 +1,5 @@
 :host {
     display: block;
-    min-height: 100vh;
 }
 
 .fundo {
@@ -169,18 +168,17 @@ button.botao {
    ========================================== */
 
 .jogo {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
+    position: fixed;   
+    inset: 0;          
+    overflow: hidden;
     font-family: 'Courier New', monospace;
 }
 
 /* Cenário (parte de cima, ocupa quase a tela toda) */
 .cenario {
-    position: relative;
+    position: absolute;
+    inset: 0;       
     z-index: 1;
-    flex: 1;
-    min-height: 100vh;
     background-color: #3b2a63;
     background-size: cover;
     background-position: center;
@@ -190,7 +188,7 @@ button.botao {
 
 .personagem {
     position: absolute;
-    left: 25%;
+    left: 28%;
     top: 10%;
     height: 90%;
     z-index: 2;
@@ -221,17 +219,17 @@ button.botao {
 
 /* Caixa de diálogo (barra pequena embaixo) */
 .dialogo {
-        position: absolute;
+    display: flex;
+    position: absolute;
     width: 100%;
     margin: 0;
     bottom: 0;
     z-index: 3;
     box-sizing: border-box;
-    padding: 30px 38px;
+    padding: 24px 38px;
     background-color: #fff8e4;
     border-top: 5px solid #231942;
-    box-shadow: inset 0 0 0 3px #f7dfb4;
-    display: flex;
+    box-shadow: inset 0 0 0 3px #f7dfb4; 
     flex-direction: column;
     gap: 8px;
 }
@@ -286,4 +284,30 @@ button.botao {
     .fala {
         font-size: 16px;
     }
+}
+
+/* adad */
+
+
+
+
+.cima{
+    margin: 0;
+    min-height: 10vh;
+    background-color: blueviolet;
+}
+
+.media{
+    margin: 0;
+    min-height: 70vh;
+    background-color: brown;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.baixo{
+    margin: 0;
+    min-height: 20vh;
+    background-color: blue;
 }

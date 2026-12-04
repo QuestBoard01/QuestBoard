@@ -12,7 +12,7 @@
             <!-- Menu -->
             <template if:true={mostrarMenu}>
                 <div class="caixa">
-                    <button class="botao" onclick={clicarNovoJogo}>Novo jogo</button>
+                    <button class="botao" onclick={clicarEscreverNome}>Novo jogo</button>
                     <button class="botao" onclick={clicarCarregar}>Carregar</button>
                     <button class="botao" onclick={clicarOpcoes}>Opções</button>
                     <button class="botao" onclick={clicarSair}>Sair</button>
@@ -31,15 +31,25 @@
     </template>
 
     <!-- ========== TELA DO JOGO (Novo jogo) ========== -->
+    <template if:true={cadastrarPlayer}>
+        <section class="cadastrarPlayer">
+        <div class="nomeJogador" style={estiloFundo}>
+            <h2 class="subtitulo">Digite seu nome:</h2>
+            <input class="digitarNome" onchange={handleNameChange} value={playerName}>Escreva seu nome aqui...</input>
+            <button class="botao" onclick={clicarNovoJogo} onchange={criarNovoPlayer}>Iniciar jogo</button>
+        </div>
+        </section>
+    </template>
+
     <template if:true={mostrarJogo}>
         <section class="jogo">
-
             <!-- Parte de cima: o cenário com o personagem -->
-            <img class="cenario" src={estiloCenario} alt={cenarioAtual}>
+            <div class="cenario" style={estiloCenario}>
                 <button class="botao-voltar" onclick={voltar}>Voltar</button>
                 <template if:true={imagemPersonagem}>
                     <img class="personagem" src={imagemPersonagem} alt={personagemAtual} />
                 </template>
+            </div>
 
             <!-- Parte de baixo: caixa de diálogo -->
             <div class="dialogo">
@@ -49,6 +59,18 @@
             </div>
 
         </section>
+    </template>
+
+    <template if:true={EscolherPokemon}>
+        <section class="tela toda">
+        <div class="cima">a</div>
+        <div class="media">
+            <div>pokemon1</div>
+            <div>pokemon2</div>
+            <div>pokemon3</div>
+        </div>
+        <div class="baixo">a</div>
+    </section>
     </template>
 
 </template>

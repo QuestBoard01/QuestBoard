@@ -27,15 +27,7 @@ public with sharing class PokemonRewardBatch implements Database.Batchable<SObje
     public PokemonRewardBatch(List<Player__c> listaDePlayers){
         this.listPlayers = listaDePlayers;
     }
-    
-    @AuraEnabled
-    public static string methodName(){
-        try {
-            
-        } catch (Exception e) {
-            throw new AuraHandledException(e.getMessage());
-        }
-    }
+
     public void execute(Database.BatchableContext bc, List<SObject> scope) {
         Player__c player = (Player__c) scope[0];
         
@@ -61,8 +53,6 @@ public with sharing class PokemonRewardBatch implements Database.Batchable<SObje
         newRequest.setEndpoint('https://pokeapi.co/api/v2/pokemon?limit=1&offset=' + random);
         newRequest.setMethod('GET');
         
-        
-        
         HttpResponse response = newHttp.send(newRequest);
         PokemonPokiAPI data = (PokemonPokiAPI) JSON.deserialize(response.getBody(), PokemonPokiAPI.class);
         System.debug(data.results[0].name);
@@ -77,7 +67,7 @@ public with sharing class PokemonRewardBatch implements Database.Batchable<SObje
         fflib_SObjectUnitOfWork uow = new fflib_SObjectUnitOfWork(new List<Schema.SobjectType>{
             Schema.Reward__c.SObjectType,
             Schema.Account.SObjectType,
-            SSObjectTypechema.Contact.
+            Schema.Contact.SObjectType
         });
 
         uow.registerNew(new Reward__c(
@@ -89,7 +79,6 @@ public with sharing class PokemonRewardBatch implements Database.Batchable<SObje
         
         uow.commitWork();
     }
-    
     
     public void finish(Database.BatchableContext bc) {}
 }
