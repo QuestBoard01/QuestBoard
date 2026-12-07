@@ -1,49 +1,58 @@
 <template>
-
     <!-- ========== TELA INICIAL (menu e mensagens) ========== -->
-    <template if:false={mostrarJogo}>
+    <template if:true={mostrarMenu}>
         <section class="fundo" style={estiloFundo}>
-
             <div class="titulo">
                 <h1 class="logo">Quest Board</h1>
                 <h2 class="subtitulo">Jogo de Pokémon</h2>
             </div>
 
-            <!-- Menu -->
-            <template if:true={mostrarMenu}>
-                <div class="caixa">
-                    <button class="botao" onclick={clicarEscreverNome}>Novo jogo</button>
-                    <button class="botao" onclick={clicarCarregar}>Carregar</button>
-                    <button class="botao" onclick={clicarOpcoes}>Opções</button>
-                    <button class="botao" onclick={clicarSair}>Sair</button>
-                </div>
-            </template>
+            <div class="caixa">
+                <button class="botao" onclick={clicarEscreverNome}>Novo jogo</button>
+                <button class="botao" onclick={clicarCarregar}>Carregar</button>
+                <button class="botao" onclick={clicarOpcoes}>Opções</button>
+                <button class="botao" onclick={clicarSair}>Sair</button>
+            </div>
+        </section>
+    </template>
 
-            <!-- Mensagem (Carregar, Opções, Sair...) -->
-            <template if:true={mostrarMensagem}>
+    <template if:true={mostrarMensagem}>
+        <section class="fundo" style={estiloFundo}>
+            <div class="titulo">
+                <h1 class="logo">Quest Board</h1>
+                <h2 class="subtitulo">Jogo de Pokémon</h2>
+            </div>
+
+            <div class="caixa">
+                <p class="mensagem">{mensagem}</p>
+                <button class="botao" onclick={voltar}>Voltar</button>
+            </div>
+        </section>
+    </template>
+
+    <!-- ========== CADASTRO DO JOGADOR ========== -->
+    <template if:true={cadastrarPlayer}>
+        <section class="cadastrarPlayer">
+            <div class="fundo" style={estiloFundo}>
                 <div class="caixa">
-                    <p class="mensagem">{mensagem}</p>
+                    <h2 class="subtitulo">Digite seu nome:</h2>
+                    <input
+                        type="text"
+                        class="mensagem"
+                        placeholder="Escreva seu nome aqui..."
+                        onchange={handleNameChange}
+                        value={playerName}
+                    />
+                    <button class="botao" onclick={criarNovoPlayer}>Iniciar jogo</button>
                     <button class="botao" onclick={voltar}>Voltar</button>
                 </div>
-            </template>
-
+            </div>
         </section>
     </template>
 
     <!-- ========== TELA DO JOGO (Novo jogo) ========== -->
-    <template if:true={cadastrarPlayer}>
-        <section class="cadastrarPlayer">
-        <div class="nomeJogador" style={estiloFundo}>
-            <h2 class="subtitulo">Digite seu nome:</h2>
-            <input class="digitarNome" onchange={handleNameChange} value={playerName}>Escreva seu nome aqui...</input>
-            <button class="botao" onclick={clicarNovoJogo} onchange={criarNovoPlayer}>Iniciar jogo</button>
-        </div>
-        </section>
-    </template>
-
     <template if:true={mostrarJogo}>
         <section class="jogo">
-            <!-- Parte de cima: o cenário com o personagem -->
             <div class="cenario" style={estiloCenario}>
                 <button class="botao-voltar" onclick={voltar}>Voltar</button>
                 <template if:true={imagemPersonagem}>
@@ -51,26 +60,81 @@
                 </template>
             </div>
 
-            <!-- Parte de baixo: caixa de diálogo -->
             <div class="dialogo">
                 <div class="nome">{personagemAtual}</div>
                 <p class="fala">{textoMostrado}</p>
                 <button class="botao-proxima" onclick={proxima}>{textoBotaoProxima}</button>
             </div>
-
         </section>
     </template>
 
+    <!-- ========== ESCOLHA DOS 3 POKÉMON ========== -->
     <template if:true={EscolherPokemon}>
         <section class="tela toda">
-        <div class="cima">a</div>
-        <div class="media">
-            <div>pokemon1</div>
-            <div>pokemon2</div>
-            <div>pokemon3</div>
-        </div>
-        <div class="baixo">a</div>
-    </section>
+            <div class="cima">
+                <h2 class="subtitulo">Escolha seu Pokémon inicial</h2>
+            </div>
+
+            <div class="media">
+                <template for:each={opcoesPokemon} for:item="pokemon" for:index="indice">
+                    <div key={pokemon.Name} class="caixa">
+                        <template if:true={pokemon.Image__c}>
+                            <img src={pokemon.Image__c} alt={pokemon.Name} />
+                        </template>
+                        <p class="mensagem">#{pokemon.Number__c} - {pokemon.Name}</p>
+                        <button class="botao" data-index={indice} onclick={selecionarPokemon}>
+                            Escolher
+                        </button>
+                    </div>
+                </template>
+            </div>
+
+            <div class="baixo">
+                <button class="botao-voltar" onclick={voltar}>Voltar ao menu</button>
+            </div>
+        </section>
     </template>
+
+
+    
+    <!-- ========== ESCOLA DE POKÉMON (missão atual) ========== -->
+    <template if:true={EscolaPokemon}>
+        <section class="fundo" style={estiloFundo}>
+            <div class="titulo">
+                <h1 class="logo">Escola de Pokémon</h1>
+            </div>
+
+            <div class="caixa">
+                <p class="mensagem">{textoEscola}</p>
+                <p class="mensagem">{textoMissao}</p>
+                <p class="mensagem">Em construção: cumprir a missão vem na próxima etapa.</p>
+                <button class="botao" onclick={voltar}>Voltar</button>
+            </div>
+        </section>
+    </template>
+
+    <!-- ========== TELA CARREGAR (Personagem com save) ========== -->
+
+    <template if:true={TelaCarregar}>
+        <section class="cadastrarPlayer">
+            <div class="fundo" style={estiloFundo}>
+                <div class="caixa">
+                    <h2 class="subtitulo">Digite seu nome: </h2>
+                    <input
+                        type="text"
+                        class="mensagem"
+                        placeholder="Escreva seu nome aqui..."
+                        onchange={handleNameNew}
+                        value={playerName}
+                    />
+                    <button class="botao" onclick={carregarNovoPlayer}>Iniciar jogo</button>
+                    <button class="botao" onclick={voltar}>Voltar</button>
+                </div>
+            </div>
+        </section>
+    </template>
+
+
+
 
 </template>

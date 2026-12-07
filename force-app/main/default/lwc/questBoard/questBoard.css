@@ -168,8 +168,8 @@ button.botao {
    ========================================== */
 
 .jogo {
-    position: fixed;   
-    inset: 0;          
+    position: fixed;
+    inset: 0;
     overflow: hidden;
     font-family: 'Courier New', monospace;
 }
@@ -177,7 +177,7 @@ button.botao {
 /* Cenário (parte de cima, ocupa quase a tela toda) */
 .cenario {
     position: absolute;
-    inset: 0;       
+    inset: 0;
     z-index: 1;
     background-color: #3b2a63;
     background-size: cover;
@@ -229,7 +229,7 @@ button.botao {
     padding: 24px 38px;
     background-color: #fff8e4;
     border-top: 5px solid #231942;
-    box-shadow: inset 0 0 0 3px #f7dfb4; 
+    box-shadow: inset 0 0 0 3px #f7dfb4;
     flex-direction: column;
     gap: 8px;
 }
@@ -286,28 +286,75 @@ button.botao {
     }
 }
 
-/* adad */
+/* ==========================================
+   TELA DE ESCOLHA DOS 3 POKÉMON
+   ========================================== */
 
-
-
-
-.cima{
-    margin: 0;
-    min-height: 10vh;
-    background-color: blueviolet;
+.tela.toda {
+    min-height: 100vh;
+    width: 100%;
+    background-color: rgb(36, 15, 104);
+    font-family: 'Courier New', monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
 
-.media{
+.cima {
     margin: 0;
-    min-height: 70vh;
-    background-color: brown;
+    min-height: 12vh;
+    padding: 18px 16px;
+    background-color: rgba(35, 25, 66, 0.85);
+    border-bottom: 4px solid #231942;
     display: flex;
     align-items: center;
-    justify-content: space-around;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
 }
 
-.baixo{
+.media {
     margin: 0;
-    min-height: 20vh;
-    background-color: blue;
+    min-height: 70vh;
+    padding: 24px 16px;
+    background-color: #3b2a63;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.media .caixa {
+    width: 240px;
+    max-width: 90vw;
+    padding: 18px 20px;
+    gap: 10px;
+}
+
+.media .caixa img {
+    height: 96px;
+    width: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.baixo {
+    margin: 0;
+    min-height: 18vh;
+    padding: 18px 28px;
+    background-color: #fff8e4;
+    border-top: 5px solid #231942;
+    box-shadow: inset 0 0 0 3px #f7dfb4;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+}
+
+.baixo .botao-voltar {
+    position: static;
 }
