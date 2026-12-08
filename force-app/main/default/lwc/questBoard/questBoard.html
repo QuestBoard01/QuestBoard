@@ -26,23 +26,28 @@
             <div class="caixa">
                 <p class="mensagem">{mensagem}</p>
                 <button class="botao" onclick={voltar}>Voltar</button>
+                <button class="botao" onclick={mostrarMissoes}>Missoes</button>
+
             </div>
         </section>
     </template>
 
+
+    <!-- ========== MOSTRAR MISSÕES ========== -->
+    <!-- <template if:true={mostrarMissoes}>
+        <section>
+            <h3>{missao}</h3>
+        </section>
+    </template> -->
+    
     <!-- ========== CADASTRO DO JOGADOR ========== -->
     <template if:true={cadastrarPlayer}>
         <section class="cadastrarPlayer">
             <div class="fundo" style={estiloFundo}>
                 <div class="caixa">
                     <h2 class="subtitulo">Digite seu nome:</h2>
-                    <input
-                        type="text"
-                        class="mensagem"
-                        placeholder="Escreva seu nome aqui..."
-                        onchange={handleNameChange}
-                        value={playerName}
-                    />
+                    <input type="text" class="mensagem" placeholder="Escreva seu nome aqui..."
+                        onchange={handleNameChange} value={playerName} />
                     <button class="botao" onclick={criarNovoPlayer}>Iniciar jogo</button>
                     <button class="botao" onclick={voltar}>Voltar</button>
                 </div>
@@ -96,7 +101,7 @@
     </template>
 
 
-    
+
     <!-- ========== ESCOLA DE POKÉMON (missão atual) ========== -->
     <template if:true={EscolaPokemon}>
         <section class="fundo" style={estiloFundo}>
@@ -108,7 +113,7 @@
                 <p class="mensagem">{textoEscola}</p>
                 <p class="mensagem">{textoMissao}</p>
                 <p class="mensagem">Em construção: cumprir a missão vem na próxima etapa.</p>
-                <button class="botao" onclick={voltar}>Voltar</button>
+                <button class="botao" onclick={handleProximo}>Continuar</button>
             </div>
         </section>
     </template>
@@ -120,13 +125,8 @@
             <div class="fundo" style={estiloFundo}>
                 <div class="caixa">
                     <h2 class="subtitulo">Digite seu nome: </h2>
-                    <input
-                        type="text"
-                        class="mensagem"
-                        placeholder="Escreva seu nome aqui..."
-                        onchange={handleNameNew}
-                        value={playerName}
-                    />
+                    <input type="text" class="mensagem" placeholder="Escreva seu nome aqui..." onchange={handleNameNew}
+                        value={playerName} />
                     <button class="botao" onclick={carregarNovoPlayer}>Iniciar jogo</button>
                     <button class="botao" onclick={voltar}>Voltar</button>
                 </div>
