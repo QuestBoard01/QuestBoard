@@ -217,6 +217,29 @@ button.botao {
     color: #c93b4b;
 }
 
+.botao-missao {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    background-color: #fff8e4;
+    border: 3px solid #231942;
+    border-radius: 10px;
+    box-shadow: 0 4px 0 #231942;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    color: #231942;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.botao-missao:hover {
+    background-color: #ffe8a3;
+    color: #c93b4b;
+}
+
+
 /* Caixa de diálogo (barra pequena embaixo) */
 .dialogo {
     display: flex;
@@ -284,6 +307,34 @@ button.botao {
     .fala {
         font-size: 16px;
     }
+}
+
+/* ==========================================
+   MODAL DE MISSÕES (EM CIMA DE TUDO)
+   ========================================== */
+
+.modal-missoes-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    font-family: 'Courier New', monospace;
+}
+
+.modal-missoes {
+    max-width: 460px;
+    width: 100%;
+    z-index: 3;
+}
+
+.modal-missoes .subtitulo {
+    color: #231942;
+    text-shadow: none;
 }
 
 /* ==========================================
@@ -358,3 +409,47 @@ button.botao {
 .baixo .botao-voltar {
     position: static;
 }
+
+/* ==========================================
+    ATAQUE NO BONECO
+========================================== */
+
+.overlay-ataque {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    pointer-events: none; /* deixa o clique passar pelo fundo vazio, se precisar */
+}
+
+.btn-atacar {
+    pointer-events: auto;
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2b1d0e;
+    background: linear-gradient(180deg, #ffe27a 0%, #f5b727 100%);
+    border: 3px solid #2b1d0e;
+    border-radius: 12px;
+    padding: 14px 34px;
+    box-shadow: 0 6px 0 #8c5800, 0 12px 24px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.btn-atacar:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #8c5800, 0 16px 28px rgba(0, 0, 0, 0.5);
+}
+
+.btn-atacar:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #8c5800, 0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+

@@ -3,7 +3,7 @@ public with sharing class XPService extends C3C_TriggerService{  //* define o xp
         this.defineMissionXP(triggerParams.newRecords);
     }
     private final Map<String, Decimal> difficultyXP = new Map<String, Decimal>{
-        'Easy'       =>   250,
+        'Easy'       =>   500,
         'Medium'     =>   1000,
         'Hard'       =>   1500,
         'Super Hard' =>   2000

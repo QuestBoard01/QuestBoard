@@ -23,22 +23,8 @@
                 <h2 class="subtitulo">Jogo de Pokémon</h2>
             </div>
 
-            <div class="caixa">
-                <p class="mensagem">{mensagem}</p>
-                <button class="botao" onclick={voltar}>Voltar</button>
-                <button class="botao" onclick={mostrarMissoes}>Missoes</button>
-
-            </div>
         </section>
     </template>
-
-
-    <!-- ========== MOSTRAR MISSÕES ========== -->
-    <!-- <template if:true={mostrarMissoes}>
-        <section>
-            <h3>{missao}</h3>
-        </section>
-    </template> -->
     
     <!-- ========== CADASTRO DO JOGADOR ========== -->
     <template if:true={cadastrarPlayer}>
@@ -47,31 +33,67 @@
                 <div class="caixa">
                     <h2 class="subtitulo">Digite seu nome:</h2>
                     <input type="text" class="mensagem" placeholder="Escreva seu nome aqui..."
-                        onchange={handleNameChange} value={playerName} />
+                    onchange={handleNameChange} value={playerName} />
                     <button class="botao" onclick={criarNovoPlayer}>Iniciar jogo</button>
                     <button class="botao" onclick={voltar}>Voltar</button>
                 </div>
             </div>
         </section>
     </template>
-
+    
     <!-- ========== TELA DO JOGO (Novo jogo) ========== -->
     <template if:true={mostrarJogo}>
         <section class="jogo">
             <div class="cenario" style={estiloCenario}>
                 <button class="botao-voltar" onclick={voltar}>Voltar</button>
+
+                <template if:true={mostrarMissoes}>
+                    <button class="botao-missao" onclick={clicarMissoes}>Missoes</button>
+                </template>
+                
                 <template if:true={imagemPersonagem}>
                     <img class="personagem" src={imagemPersonagem} alt={personagemAtual} />
                 </template>
             </div>
-
-            <div class="dialogo">
+            
+            <template if:true={mostrarDialogo}>
+            <div class="dialogo">   
                 <div class="nome">{personagemAtual}</div>
                 <p class="fala">{textoMostrado}</p>
                 <button class="botao-proxima" onclick={proxima}>{textoBotaoProxima}</button>
             </div>
+            </template>
+
         </section>
     </template>
+
+    <!-- ========== MOSTRAR MISSÕES (EM CIMA DE TUDO) ========== -->
+    <template if:true={exibirModalMissoes}>
+        <div class="modal-missoes-backdrop" onclick={fecharMissoes}>
+            <section class="caixa modal-missoes" onclick={pararPropagacao}>
+                <h2 class="subtitulo">{primeiraMissao.titulo}</h2>
+                <p class="mensagem">{primeiraMissao.descricao}</p>
+                <p class="mensagem">Dificuldade: {primeiraMissao.dificuldade}</p>
+                <p class="mensagem">Recompensa: {primeiraMissao.xp} XP</p>
+                <button class="botao" onclick={fecharMissoes}>Fechar</button>
+            </section>
+        </div>
+    </template>
+
+    <!-- ========== MISSÃO CONCLUÍDA ========== -->
+    <template if:true={mostrarMissaoConcluida}>
+        <section class="fundo" style={estiloFundo}>
+            <div class="titulo">
+                <h1 class="logo">{dadosMissaoConcluida.titulo}</h1>
+            </div>
+
+            <div class="caixa">
+                <p class="mensagem">{dadosMissaoConcluida.descricao}</p>
+                <button class="botao" onclick={handleConcluirMissao}>Continuar</button>
+            </div>
+        </section>
+    </template>
+
 
     <!-- ========== ESCOLHA DOS 3 POKÉMON ========== -->
     <template if:true={EscolherPokemon}>
@@ -100,7 +122,15 @@
         </section>
     </template>
 
-
+    <!-- Durante o treino, aparece APENAS o botão Atacar centralizado -->
+    <template lwc:if={emTreinoBoneco}>
+        <div class="overlay-ataque">
+            <img src={imagemBoneco} style={estiloBoneco} alt="Boneco de treino" />
+            <button class="btn-atacar" onclick={handleAtacar}>
+                ⚔️ Atacar
+            </button>
+        </div>
+    </template>
 
     <!-- ========== ESCOLA DE POKÉMON (missão atual) ========== -->
     <template if:true={EscolaPokemon}>
@@ -134,7 +164,5 @@
         </section>
     </template>
 
-
-
-
+    
 </template>

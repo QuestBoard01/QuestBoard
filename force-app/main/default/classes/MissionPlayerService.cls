@@ -16,15 +16,6 @@ public with sharing class MissionPlayerService { //* criar um metodo para a adic
         
         insert missions;
         return missions;
+    
     }
-
-// %     @AuraEnabled
-// % public static Id getPrimeiraMissaoId() {
-// %     List<Mission__c> lista = [
-// %         SELECT Id FROM Mission__c
-// %         WHERE Name = 'O Primeiro Treino' AND Status__c = 'Pending'
-// %         LIMIT 1
-// %     ];
-// %     return lista.isEmpty() ? null : lista[0].Id;
 }
-
